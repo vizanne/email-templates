@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreelanceKit. Client Email Templates</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #FDF6EC;
+    --cream:    #FDF6EC;
+    --warm:     #FFFAF4;
+    --sand:     #F0E6D3;
+    --border:   #e0d4c0;
+    --text:     #1B2D4F;
+    --muted:    #6B7A99;
+    --amber:    #E8A045;
+    --amber-dk: #C4832A;
+    --forest:   #1B2D4F;
+    --red:      #D64C3F;
+    --green:    #3A7D5C;
+    --shadow:   rgba(27,45,79,0.10);
+    --radius:   16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 480px;
+    margin: 0 auto;
+    padding-bottom: 60px;
+  }
+
+  /* ── HEADER ── */
+  .app-header {
+    background: var(--forest);
+    padding: 24px 24px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .app-header::before {
+    content: ''; position: absolute; top: -50px; right: -50px;
+    width: 200px; height: 200px; border-radius: 50%;
+    background: rgba(232,160,69,0.12);
+  }
+  .app-header::after {
+    content: ''; position: absolute; bottom: -30px; left: -20px;
+    width: 120px; height: 120px; border-radius: 50%;
+    background: rgba(232,160,69,0.07);
+  }
+
+  .kit-brand {
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px; margin-bottom: 14px; position: relative;
+  }
+  .kit-logo {
+    width: 26px; height: 26px; background: var(--amber);
+    border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .kit-logo svg { width: 14px; height: 14px; fill: var(--forest); }
+  .kit-name {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px; font-weight: 700; color: rgba(253,246,236,0.7);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .kit-divider { width: 1px; height: 13px; background: rgba(253,246,236,0.25); }
+  .kit-tool {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 12px; font-weight: 500; color: rgba(253,246,236,0.55);
+  }
+
+  .header-title {
+    font-family: 'Fraunces', serif;
+    font-size: 26px; font-weight: 900;
+    color: var(--cream); line-height: 1.15;
+    position: relative;
+  }
+  .header-title span { color: var(--amber); }
+  .header-sub {
+    font-size: 13px; color: rgba(253,246,236,0.55);
+    margin-top: 6px; position: relative;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  /* ── CATEGORY TABS ── */
+  .tab-bar {
+    display: flex;
+    background: var(--forest);
+    border-bottom: 2px solid rgba(232,160,69,0.18);
+  }
+  .tab-btn {
+    flex: 1;
+    padding: 8px 2px;
+    background: none; border: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer; transition: color 0.15s;
+    position: relative;
+    display: flex; flex-direction: column;
+    align-items: center; gap: 3px;
+  }
+  .tab-icon { font-size: 16px; line-height: 1; }
+  .tab-label {
+    font-size: 9px; font-weight: 700; letter-spacing: 0.2px;
+    color: rgba(253,246,236,0.4);
+    white-space: nowrap;
+  }
+  .tab-btn.active .tab-label { color: var(--amber); }
+  .tab-btn.active::after {
+    content: '';
+    position: absolute; bottom: -2px; left: 15%; right: 15%;
+    height: 2px; background: var(--amber); border-radius: 2px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  .container { padding: 20px 20px 60px; }
+
+  /* ── SECTION INTRO ── */
+  .section-intro {
+    background: var(--warm);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+  .section-intro h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px; font-weight: 900;
+    color: var(--text); margin-bottom: 4px;
+  }
+  .section-intro p {
+    font-size: 13px; color: var(--muted); line-height: 1.5;
+  }
+  .section-icon { font-size: 22px; margin-bottom: 8px; }
+
+  /* ── TEMPLATE CARDS ── */
+  .template-card {
+    background: var(--warm);
+    border-radius: var(--radius);
+    border: 1.5px solid var(--border);
+    box-shadow: 0 2px 8px var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .template-header {
+    padding: 16px 18px 12px;
+    cursor: pointer;
+    display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  }
+  .template-header:active { background: var(--sand); }
+  .template-meta { flex: 1; }
+  .template-tag {
+    display: inline-block;
+    font-size: 9px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; padding: 3px 8px;
+    border-radius: 20px; margin-bottom: 7px;
+  }
+  .tag-neutral  { background: rgba(107,122,153,0.12); color: var(--muted); }
+  .tag-friendly { background: rgba(58,125,92,0.12);   color: var(--green); }
+  .tag-firm     { background: rgba(232,160,69,0.18);   color: var(--amber-dk); }
+  .tag-final    { background: rgba(214,76,63,0.12);    color: var(--red); }
+
+  .template-name {
+    font-family: 'Fraunces', serif;
+    font-size: 16px; font-weight: 700; color: var(--text);
+    line-height: 1.2; margin-bottom: 4px;
+  }
+  .template-desc {
+    font-size: 12px; color: var(--muted); line-height: 1.4;
+  }
+  .chevron {
+    font-size: 18px; color: var(--muted); transition: transform 0.2s;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .template-card.open .chevron { transform: rotate(180deg); }
+
+  .template-body {
+    display: none;
+    padding: 0 18px 18px;
+    border-top: 1.5px solid var(--border);
+  }
+  .template-card.open .template-body { display: block; }
+
+  /* ── CUSTOMIZE FIELDS ── */
+  .customize-label {
+    font-size: 10px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted);
+    margin: 14px 0 10px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .fields-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .fields-grid.single { grid-template-columns: 1fr; }
+  .mini-field label {
+    display: block; font-size: 9px; font-weight: 700;
+    color: var(--muted); letter-spacing: 1px;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .mini-field input, .mini-field select {
+    width: 100%; padding: 9px 11px;
+    border: 1.5px solid var(--border); border-radius: 9px;
+    font-family: 'Plus Jakarta Sans', sans-serif; font-size: 13px;
+    color: var(--text); background: var(--bg);
+    -webkit-appearance: none;
+  }
+  .mini-field input:focus, .mini-field select:focus {
+    outline: none; border-color: var(--amber);
+    box-shadow: 0 0 0 3px rgba(232,160,69,0.15);
+  }
+
+  /* ── EMAIL PREVIEW ── */
+  .email-preview-wrap {
+    margin-top: 14px;
+    background: var(--sand);
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    overflow: hidden;
+  }
+  .email-preview-label {
+    font-size: 9px; font-weight: 800; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--muted);
+    padding: 10px 14px 8px;
+    border-bottom: 1px solid var(--border);
+    background: rgba(240,230,211,0.6);
+  }
+  .email-subject-preview {
+    padding: 10px 14px 0;
+    font-size: 12px; font-weight: 700; color: var(--text);
+  }
+  .email-subject-preview span { color: var(--muted); font-weight: 500; }
+  .email-body-preview {
+    padding: 10px 14px 14px;
+    font-size: 13px; color: var(--text);
+    line-height: 1.65; white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  /* ── COPY BUTTON ── */
+  .copy-btn {
+    width: 100%; padding: 14px;
+    background: var(--amber); color: var(--forest); border: none;
+    border-radius: 50px; font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s; box-shadow: 0 4px 14px rgba(232,160,69,0.35);
+    margin-top: 12px;
+  }
+  .copy-btn:active { background: var(--amber-dk); transform: scale(0.98); }
+  .copy-btn.copied {
+    background: var(--green); color: #fff;
+    box-shadow: 0 4px 14px rgba(58,125,92,0.3);
+  }
+
+  /* ── TIPS BOX ── */
+  .tips-box {
+    background: var(--forest); border-radius: 14px;
+    padding: 18px; margin-top: 6px;
+    box-shadow: 0 4px 16px var(--shadow);
+    position: relative; overflow: hidden;
+  }
+  .tips-box::before {
+    content: ''; position: absolute; top: -30px; right: -30px;
+    width: 100px; height: 100px; border-radius: 50%;
+    background: rgba(232,160,69,0.10);
+  }
+  .tips-box h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 15px; font-weight: 900;
+    color: var(--cream); margin-bottom: 10px; position: relative;
+  }
+  .tips-box h3 span { color: var(--amber); }
+  .tip-item {
+    display: flex; gap: 10px; margin-bottom: 9px; position: relative;
+  }
+  .tip-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--amber); flex-shrink: 0; margin-top: 6px;
+  }
+  .tip-text { font-size: 13px; color: rgba(253,246,236,0.7); line-height: 1.5; }
+  .tip-text strong { color: var(--cream); }
+</style>
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="app-header">
+  <div class="kit-brand">
+    <div class="kit-logo">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 4H4C2.9 4 2 4.9 2 6v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+      </svg>
+    </div>
+    <span class="kit-name">FreelanceKit</span>
+    <div class="kit-divider"></div>
+    <span class="kit-tool">Email Templates</span>
+  </div>
+  <div class="header-title">Client Emails,<br><span>Done Right.</span></div>
+  <div class="header-sub">Copy-paste scripts for every client situation</div>
+</div>
+
+<!-- TAB BAR -->
+<div class="tab-bar" id="tabBar">
+  <button class="tab-btn active" onclick="switchTab('follow-up',this)"><span class="tab-icon">📬</span><span class="tab-label">Follow-Up</span></button>
+  <button class="tab-btn" onclick="switchTab('payment',this)"><span class="tab-icon">💸</span><span class="tab-label">Payment</span></button>
+  <button class="tab-btn" onclick="switchTab('kickoff',this)"><span class="tab-icon">🚀</span><span class="tab-label">Kick-Off</span></button>
+  <button class="tab-btn" onclick="switchTab('scope',this)"><span class="tab-icon">🚧</span><span class="tab-label">Scope</span></button>
+  <button class="tab-btn" onclick="switchTab('wrapup',this)"><span class="tab-icon">🎉</span><span class="tab-label">Wrap-Up</span></button>
+  <button class="tab-btn" onclick="switchTab('referral',this)"><span class="tab-icon">⭐</span><span class="tab-label">Referral</span></button>
+  <button class="tab-btn" onclick="switchTab('ending',this)"><span class="tab-icon">🚪</span><span class="tab-label">Ending</span></button>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 1. FOLLOW-UP
+════════════════════════════════════════ -->
+<div class="tab-panel active" id="tab-follow-up">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-icon">📬</div>
+      <h2>Proposal Follow-Ups</h2>
+      <p>Sent a proposal and heard nothing? Use these to check in without sounding desperate or pushy.</p>
+    </div>
+
+    <!-- Template 1 -->
+    <div class="template-card" id="fu1">
+      <div class="template-header" onclick="toggleCard('fu1')">
+        <div class="template-meta">
+          <span class="template-tag tag-friendly">Friendly</span>
+          <div class="template-name">Gentle First Follow-Up</div>
+          <div class="template-desc">Send 3–5 days after your proposal. Warm, no pressure.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('fu1')" id="fu1_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('fu1')" id="fu1_you">
+          </div>
+          <div class="mini-field">
+            <label>Project Type</label>
+            <input type="text" placeholder="website redesign" oninput="renderTemplate('fu1')" id="fu1_project">
+          </div>
+          <div class="mini-field">
+            <label>Days Ago Sent</label>
+            <input type="text" placeholder="5" oninput="renderTemplate('fu1')" id="fu1_days">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="fu1_subject_preview"></div>
+          <div class="email-body-preview" id="fu1_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="fu1_copybtn" onclick="copyEmail('fu1')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <!-- Template 2 -->
+    <div class="template-card" id="fu2">
+      <div class="template-header" onclick="toggleCard('fu2')">
+        <div class="template-meta">
+          <span class="template-tag tag-firm">Firm</span>
+          <div class="template-name">Second Follow-Up</div>
+          <div class="template-desc">Send 1–2 weeks later if still no reply. Creates a soft deadline.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('fu2')" id="fu2_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('fu2')" id="fu2_you">
+          </div>
+          <div class="mini-field">
+            <label>Project Type</label>
+            <input type="text" placeholder="website redesign" oninput="renderTemplate('fu2')" id="fu2_project">
+          </div>
+          <div class="mini-field">
+            <label>Closing Date</label>
+            <input type="text" placeholder="Friday" oninput="renderTemplate('fu2')" id="fu2_date">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="fu2_subject_preview"></div>
+          <div class="email-body-preview" id="fu2_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="fu2_copybtn" onclick="copyEmail('fu2')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h3>💡 Follow-Up <span>Tips</span></h3>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Wait at least 4–5 days</strong> before your first follow-up. People are busy, not ignoring you.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Two follow-ups max.</strong> If they don't reply after two, move on. They're not your client.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Reply to your original email</strong> so they see the full thread and context.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 2. LATE PAYMENT
+════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-payment">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-icon">💸</div>
+      <h2>Late Payment Emails</h2>
+      <p>Three-step escalation: start kind, get firm, then make it very clear. Use them in order.</p>
+    </div>
+
+    <!-- Friendly reminder -->
+    <div class="template-card" id="pay1">
+      <div class="template-header" onclick="toggleCard('pay1')">
+        <div class="template-meta">
+          <span class="template-tag tag-friendly">Step 1. Friendly</span>
+          <div class="template-name">Gentle Payment Reminder</div>
+          <div class="template-desc">1–3 days past due. Maybe they just forgot.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('pay1')" id="pay1_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('pay1')" id="pay1_you">
+          </div>
+          <div class="mini-field">
+            <label>Invoice Amount</label>
+            <input type="text" placeholder="$1,200" oninput="renderTemplate('pay1')" id="pay1_amount">
+          </div>
+          <div class="mini-field">
+            <label>Invoice Number</label>
+            <input type="text" placeholder="INV-042" oninput="renderTemplate('pay1')" id="pay1_inv">
+          </div>
+          <div class="mini-field">
+            <label>Due Date</label>
+            <input type="text" placeholder="May 10" oninput="renderTemplate('pay1')" id="pay1_due">
+          </div>
+          <div class="mini-field">
+            <label>Payment Link/Method</label>
+            <input type="text" placeholder="PayPal / Bank transfer" oninput="renderTemplate('pay1')" id="pay1_pay">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="pay1_subject_preview"></div>
+          <div class="email-body-preview" id="pay1_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="pay1_copybtn" onclick="copyEmail('pay1')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <!-- Firm -->
+    <div class="template-card" id="pay2">
+      <div class="template-header" onclick="toggleCard('pay2')">
+        <div class="template-meta">
+          <span class="template-tag tag-firm">Step 2. Firm</span>
+          <div class="template-name">Firm Payment Request</div>
+          <div class="template-desc">7–14 days past due. Professional but serious.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('pay2')" id="pay2_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('pay2')" id="pay2_you">
+          </div>
+          <div class="mini-field">
+            <label>Invoice Amount</label>
+            <input type="text" placeholder="$1,200" oninput="renderTemplate('pay2')" id="pay2_amount">
+          </div>
+          <div class="mini-field">
+            <label>Days Overdue</label>
+            <input type="text" placeholder="14" oninput="renderTemplate('pay2')" id="pay2_days">
+          </div>
+          <div class="mini-field">
+            <label>New Deadline</label>
+            <input type="text" placeholder="May 20" oninput="renderTemplate('pay2')" id="pay2_deadline">
+          </div>
+          <div class="mini-field">
+            <label>Payment Link/Method</label>
+            <input type="text" placeholder="PayPal / Bank transfer" oninput="renderTemplate('pay2')" id="pay2_pay">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="pay2_subject_preview"></div>
+          <div class="email-body-preview" id="pay2_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="pay2_copybtn" onclick="copyEmail('pay2')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <!-- Final notice -->
+    <div class="template-card" id="pay3">
+      <div class="template-header" onclick="toggleCard('pay3')">
+        <div class="template-meta">
+          <span class="template-tag tag-final">Step 3. Final Notice</span>
+          <div class="template-name">Final Payment Warning</div>
+          <div class="template-desc">21+ days past due. Last warning before escalation.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('pay3')" id="pay3_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('pay3')" id="pay3_you">
+          </div>
+          <div class="mini-field">
+            <label>Invoice Amount</label>
+            <input type="text" placeholder="$1,200" oninput="renderTemplate('pay3')" id="pay3_amount">
+          </div>
+          <div class="mini-field">
+            <label>Final Deadline</label>
+            <input type="text" placeholder="May 25" oninput="renderTemplate('pay3')" id="pay3_deadline">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="pay3_subject_preview"></div>
+          <div class="email-body-preview" id="pay3_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="pay3_copybtn" onclick="copyEmail('pay3')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h3>💡 Payment <span>Tips</span></h3>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Always attach the invoice again.</strong> "I didn't receive it" is the most common excuse.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Keep it professional.</strong> Never send angry emails. They weaken your position.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>After Step 3,</strong> consider a collections service or small claims if the amount is worth it.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 3. KICK-OFF
+════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-kickoff">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-icon">🚀</div>
+      <h2>Project Kick-Off</h2>
+      <p>Start every project on the right foot. Sets expectations and makes you look super professional.</p>
+    </div>
+
+    <div class="template-card" id="ko1">
+      <div class="template-header" onclick="toggleCard('ko1')">
+        <div class="template-meta">
+          <span class="template-tag tag-friendly">Professional</span>
+          <div class="template-name">Welcome & Kick-Off Email</div>
+          <div class="template-desc">Send immediately after a client signs or pays their deposit.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('ko1')" id="ko1_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('ko1')" id="ko1_you">
+          </div>
+          <div class="mini-field">
+            <label>Project Type</label>
+            <input type="text" placeholder="brand identity" oninput="renderTemplate('ko1')" id="ko1_project">
+          </div>
+          <div class="mini-field">
+            <label>Start Date</label>
+            <input type="text" placeholder="May 20" oninput="renderTemplate('ko1')" id="ko1_start">
+          </div>
+          <div class="mini-field">
+            <label>Delivery Date</label>
+            <input type="text" placeholder="June 10" oninput="renderTemplate('ko1')" id="ko1_delivery">
+          </div>
+          <div class="mini-field">
+            <label>What You Need First</label>
+            <input type="text" placeholder="brand brief + examples" oninput="renderTemplate('ko1')" id="ko1_need">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="ko1_subject_preview"></div>
+          <div class="email-body-preview" id="ko1_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="ko1_copybtn" onclick="copyEmail('ko1')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h3>💡 Kick-Off <span>Tips</span></h3>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Send within 24 hours</strong> of signing. It reassures the client they made the right choice.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Always confirm the deadline</strong> in writing. It protects you from "I thought it was sooner."</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Ask for what you need upfront.</strong> Waiting on client assets is the #1 cause of delays.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 4. SCOPE CREEP
+════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-scope">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-icon">🚧</div>
+      <h2>Scope Creep Pushback</h2>
+      <p>When a client asks for "just one more thing", use these to say no (or charge more) without drama.</p>
+    </div>
+
+    <div class="template-card" id="sc1">
+      <div class="template-header" onclick="toggleCard('sc1')">
+        <div class="template-meta">
+          <span class="template-tag tag-firm">Firm & Kind</span>
+          <div class="template-name">Out-of-Scope Request</div>
+          <div class="template-desc">When they ask for extra work not in your agreement.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('sc1')" id="sc1_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('sc1')" id="sc1_you">
+          </div>
+          <div class="mini-field">
+            <label>What They Asked For</label>
+            <input type="text" placeholder="an extra logo version" oninput="renderTemplate('sc1')" id="sc1_request">
+          </div>
+          <div class="mini-field">
+            <label>Your Add-On Rate</label>
+            <input type="text" placeholder="$150" oninput="renderTemplate('sc1')" id="sc1_rate">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="sc1_subject_preview"></div>
+          <div class="email-body-preview" id="sc1_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="sc1_copybtn" onclick="copyEmail('sc1')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <div class="template-card" id="sc2">
+      <div class="template-header" onclick="toggleCard('sc2')">
+        <div class="template-meta">
+          <span class="template-tag tag-firm">Boundaries</span>
+          <div class="template-name">Unlimited Revision Pushback</div>
+          <div class="template-desc">When revisions keep coming and you've hit your limit.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('sc2')" id="sc2_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('sc2')" id="sc2_you">
+          </div>
+          <div class="mini-field">
+            <label>Rounds Included</label>
+            <input type="text" placeholder="2" oninput="renderTemplate('sc2')" id="sc2_rounds">
+          </div>
+          <div class="mini-field">
+            <label>Extra Revision Rate</label>
+            <input type="text" placeholder="$75/round" oninput="renderTemplate('sc2')" id="sc2_rate">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="sc2_subject_preview"></div>
+          <div class="email-body-preview" id="sc2_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="sc2_copybtn" onclick="copyEmail('sc2')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h3>💡 Scope <span>Tips</span></h3>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Never say "that's not in scope" rudely.</strong> Always acknowledge the request first, then redirect.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Define revision rounds upfront</strong> in your proposal. It prevents this conversation entirely.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Most clients respect the boundary</strong> when it's explained professionally. They just needed clarity.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 5. WRAP-UP
+════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-wrapup">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-icon">🎉</div>
+      <h2>Project Wrap-Up</h2>
+      <p>End every project professionally. Leave clients feeling great and they'll come back and refer friends.</p>
+    </div>
+
+    <div class="template-card" id="wu1">
+      <div class="template-header" onclick="toggleCard('wu1')">
+        <div class="template-meta">
+          <span class="template-tag tag-friendly">Closing</span>
+          <div class="template-name">Project Delivery & Sign-Off</div>
+          <div class="template-desc">Send when you deliver the final files or completed work.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('wu1')" id="wu1_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('wu1')" id="wu1_you">
+          </div>
+          <div class="mini-field">
+            <label>Project Name</label>
+            <input type="text" placeholder="your new website" oninput="renderTemplate('wu1')" id="wu1_project">
+          </div>
+          <div class="mini-field">
+            <label>What You're Delivering</label>
+            <input type="text" placeholder="final design files" oninput="renderTemplate('wu1')" id="wu1_delivery">
+          </div>
+          <div class="mini-field">
+            <label>Support Period</label>
+            <input type="text" placeholder="7 days" oninput="renderTemplate('wu1')" id="wu1_support">
+          </div>
+        </div>
+        <div class="fields-grid single" style="margin-top:0">
+          <div class="mini-field">
+            <label>Next Service You Offer</label>
+            <input type="text" placeholder="monthly maintenance" oninput="renderTemplate('wu1')" id="wu1_upsell">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="wu1_subject_preview"></div>
+          <div class="email-body-preview" id="wu1_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="wu1_copybtn" onclick="copyEmail('wu1')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h3>💡 Wrap-Up <span>Tips</span></h3>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Always name what you're handing over.</strong> Vague deliveries lead to "wait, where's the X?"</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Set a support window</strong> so clients know they can ask questions and when it ends.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Always plant the next seed.</strong> Happy wrap-up is the best time to mention your next service.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 6. REFERRAL
+════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-referral">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-icon">⭐</div>
+      <h2>Testimonials & Referrals</h2>
+      <p>Your best clients are your biggest marketing asset. Most will happily help. They just need to be asked.</p>
+    </div>
+
+    <div class="template-card" id="ref1">
+      <div class="template-header" onclick="toggleCard('ref1')">
+        <div class="template-meta">
+          <span class="template-tag tag-friendly">Warm Ask</span>
+          <div class="template-name">Ask for a Testimonial</div>
+          <div class="template-desc">Send a few days after project sign-off, while the excitement is fresh.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('ref1')" id="ref1_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('ref1')" id="ref1_you">
+          </div>
+          <div class="mini-field">
+            <label>Project Type</label>
+            <input type="text" placeholder="brand identity" oninput="renderTemplate('ref1')" id="ref1_project">
+          </div>
+          <div class="mini-field">
+            <label>Where to Leave It</label>
+            <input type="text" placeholder="Google / LinkedIn" oninput="renderTemplate('ref1')" id="ref1_where">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="ref1_subject_preview"></div>
+          <div class="email-body-preview" id="ref1_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="ref1_copybtn" onclick="copyEmail('ref1')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <div class="template-card" id="ref2">
+      <div class="template-header" onclick="toggleCard('ref2')">
+        <div class="template-meta">
+          <span class="template-tag tag-friendly">Referral</span>
+          <div class="template-name">Ask for a Referral</div>
+          <div class="template-desc">Happy client? Ask if they know anyone else who needs your help.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('ref2')" id="ref2_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('ref2')" id="ref2_you">
+          </div>
+          <div class="mini-field">
+            <label>What You Do</label>
+            <input type="text" placeholder="freelance web design" oninput="renderTemplate('ref2')" id="ref2_service">
+          </div>
+          <div class="mini-field">
+            <label>Referral Incentive (optional)</label>
+            <input type="text" placeholder="$50 credit" oninput="renderTemplate('ref2')" id="ref2_incentive">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="ref2_subject_preview"></div>
+          <div class="email-body-preview" id="ref2_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="ref2_copybtn" onclick="copyEmail('ref2')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h3>💡 Referral <span>Tips</span></h3>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Time it right.</strong> Ask within a week of wrap-up. that's when clients are happiest.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Make it easy.</strong> Give them a short review link or two bullet-point questions to answer.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>A referral program</strong> (even $25–50 off their next project) dramatically increases how often clients refer you.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     TAB 7. ENDING IT
+════════════════════════════════════════ -->
+<div class="tab-panel" id="tab-ending">
+  <div class="container">
+    <div class="section-intro">
+      <div class="section-icon">🚪</div>
+      <h2>Ending a Client Relationship</h2>
+      <p>Sometimes it's not working. End things professionally because the freelance world is small.</p>
+    </div>
+
+    <div class="template-card" id="end1">
+      <div class="template-header" onclick="toggleCard('end1')">
+        <div class="template-meta">
+          <span class="template-tag tag-neutral">Graceful</span>
+          <div class="template-name">Declining New Work</div>
+          <div class="template-desc">When a past client returns and you'd rather not work with them again.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('end1')" id="end1_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('end1')" id="end1_you">
+          </div>
+          <div class="mini-field">
+            <label>Project Type</label>
+            <input type="text" placeholder="social media design" oninput="renderTemplate('end1')" id="end1_project">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="end1_subject_preview"></div>
+          <div class="email-body-preview" id="end1_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="end1_copybtn" onclick="copyEmail('end1')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <div class="template-card" id="end2">
+      <div class="template-header" onclick="toggleCard('end2')">
+        <div class="template-meta">
+          <span class="template-tag tag-firm">Mid-Project</span>
+          <div class="template-name">Ending an Active Project</div>
+          <div class="template-desc">When you need to exit a project that isn't working out.</div>
+        </div>
+        <span class="chevron">⌄</span>
+      </div>
+      <div class="template-body">
+        <div class="customize-label">✏️ Customize Your Details</div>
+        <div class="fields-grid">
+          <div class="mini-field">
+            <label>Client Name</label>
+            <input type="text" placeholder="Sarah" oninput="renderTemplate('end2')" id="end2_client">
+          </div>
+          <div class="mini-field">
+            <label>Your Name</label>
+            <input type="text" placeholder="Alex" oninput="renderTemplate('end2')" id="end2_you">
+          </div>
+          <div class="mini-field">
+            <label>Project Type</label>
+            <input type="text" placeholder="website project" oninput="renderTemplate('end2')" id="end2_project">
+          </div>
+          <div class="mini-field">
+            <label>End Date</label>
+            <input type="text" placeholder="May 30" oninput="renderTemplate('end2')" id="end2_date">
+          </div>
+          <div class="mini-field">
+            <label>Work Completed</label>
+            <input type="text" placeholder="homepage and about page" oninput="renderTemplate('end2')" id="end2_done">
+          </div>
+          <div class="mini-field">
+            <label>Refund / Final Amount</label>
+            <input type="text" placeholder="$400 refund" oninput="renderTemplate('end2')" id="end2_refund">
+          </div>
+        </div>
+        <div class="email-preview-wrap">
+          <div class="email-preview-label">📧 Email Preview</div>
+          <div class="email-subject-preview" id="end2_subject_preview"></div>
+          <div class="email-body-preview" id="end2_body_preview"></div>
+        </div>
+        <button class="copy-btn" id="end2_copybtn" onclick="copyEmail('end2')">📋 Copy Email</button>
+      </div>
+    </div>
+
+    <div class="tips-box">
+      <h3>💡 Off-boarding <span>Tips</span></h3>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Never ghost a client.</strong> A professional email, even a hard one, preserves your reputation.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Be vague about your reasons</strong> unless they ask directly. "Capacity issues" covers most situations.</div></div>
+      <div class="tip-item"><div class="tip-dot"></div><div class="tip-text"><strong>Offer a transition window</strong> (2–4 weeks) so the client isn't left stranded and it shows class.</div></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ════════════════════════════════════════
+// TEMPLATE DEFINITIONS
+// Each template has: subject() and body() functions
+// that take a data object and return strings.
+// ════════════════════════════════════════
+
+const TEMPLATES = {
+
+  fu1: {
+    fields: ['client','you','project','days'],
+    subject: d => `Following up on my proposal. ${d.project||'your project'}`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+I hope you're having a great week!
+
+I wanted to follow up on the proposal I sent ${d.days||'[X]'} days ago for your ${d.project||'[project]'}. I'd love to know if you had any questions or if there's anything I can clarify.
+
+I'm excited about the possibility of working together, so just let me know where things stand when you get a chance, no pressure at all.
+
+Looking forward to hearing from you!
+
+Warm regards,
+${d.you||'[Your Name]'}`
+  },
+
+  fu2: {
+    fields: ['client','you','project','date'],
+    subject: d => `Re: Proposal for ${d.project||'your project'}. checking in`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+I wanted to reach out one more time regarding the proposal I sent for your ${d.project||'[project]'}.
+
+I have a few spots opening up soon, and I'd love to hold one for you if you're still interested. That said, I'll be releasing them to other clients by ${d.date||'[closing date]'} if I don't hear back.
+
+If the timing isn't right or you've gone in a different direction, I completely understand, just let me know and I'll close things out on my end.
+
+Either way, I wish you the best with the project!
+
+Best,
+${d.you||'[Your Name]'}`
+  },
+
+  pay1: {
+    fields: ['client','you','amount','inv','due','pay'],
+    subject: d => `Friendly reminder: Invoice ${d.inv||'[Invoice #]'} due ${d.due||'[date]'}`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+I hope everything is going well! I'm just sending a quick, friendly reminder that invoice ${d.inv||'[Invoice #]'} for ${d.amount||'[amount]'} was due on ${d.due||'[due date]'}.
+
+I've re-attached it here in case it got lost in the shuffle.
+
+Payment can be made via ${d.pay||'[payment method]'}. If there are any issues or questions about the invoice, please let me know and I'm happy to help.
+
+Thanks so much!
+
+Best,
+${d.you||'[Your Name]'}`
+  },
+
+  pay2: {
+    fields: ['client','you','amount','days','deadline','pay'],
+    subject: d => `Invoice overdue. payment required by ${d.deadline||'[date]'}`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+I'm following up on my previous messages regarding the outstanding invoice for ${d.amount||'[amount]'}, which is now ${d.days||'[X]'} days overdue.
+
+I understand things get busy, and I'd appreciate it if we could resolve this promptly. Please arrange payment via ${d.pay||'[payment method]'} by ${d.deadline||'[new deadline]'} to avoid any further action.
+
+If there's a specific issue (such as a billing dispute or payment method), please reach out and we can work something out.
+
+Thank you for your prompt attention to this.
+
+Best regards,
+${d.you||'[Your Name]'}`
+  },
+
+  pay3: {
+    fields: ['client','you','amount','deadline'],
+    subject: d => `FINAL NOTICE: Payment of ${d.amount||'[amount]'} required`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+This is a final notice regarding the outstanding invoice of ${d.amount||'[amount]'}.
+
+Despite previous reminders, this invoice remains unpaid. I require full payment by ${d.deadline||'[final deadline]'}.
+
+If payment is not received by this date, I will have no choice but to explore further options, including engaging a collections agency and/or pursuing the matter through small claims court.
+
+I hope we can resolve this without taking those steps. Please contact me immediately if you need to discuss this further.
+
+Regards,
+${d.you||'[Your Name]'}`
+  },
+
+  ko1: {
+    fields: ['client','you','project','start','delivery','need'],
+    subject: d => `We're officially kicking off. ${d.project||'your project'}! 🎉`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+I'm so excited to officially get started on ${d.project||'[your project]'}!
+
+Here's a quick overview of what to expect:
+
+📅 Start date: ${d.start||'[start date]'}
+🎯 Delivery date: ${d.delivery||'[delivery date]'}
+
+To get things moving, I'll need from you:
+→ ${d.need||'[what you need from them]'}
+
+If you can send that over by the end of the week, we'll be right on track.
+
+In the meantime, I'll be your main point of contact throughout. Feel free to email me anytime with questions.
+
+Let's make something great together!
+
+Warmly,
+${d.you||'[Your Name]'}`
+  },
+
+  sc1: {
+    fields: ['client','you','request','rate'],
+    subject: d => `Re: Request for ${d.request||'additional work'}`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+Thanks for sending that over. ${d.request||'[the request]'} sounds like a great addition!
+
+I did want to flag that this falls outside the scope of what we originally agreed on, so it would be an additional service. I can absolutely take it on for you at ${d.rate||'[your rate]'}.
+
+If you'd like to move forward, just let me know and I'll send over a quick add-on agreement.
+
+Happy to help, just want to make sure we're both aligned before I dive in!
+
+Best,
+${d.you||'[Your Name]'}`
+  },
+
+  sc2: {
+    fields: ['client','you','rounds','rate'],
+    subject: d => `Revision update: additional round`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+Thank you for the continued feedback. I want to make sure you end up with something you love!
+
+I do want to let you know that our agreement included ${d.rounds||'[X]'} rounds of revisions, and we've now reached that limit. Any further rounds will be billed at ${d.rate||'[rate]'} per round.
+
+Before I send over an updated agreement, I want to make sure I capture all your remaining feedback in one go, so please feel free to send me a complete list of changes and I'll incorporate everything at once.
+
+Let me know how you'd like to proceed!
+
+Best,
+${d.you||'[Your Name]'}`
+  },
+
+  wu1: {
+    fields: ['client','you','project','delivery','support','upsell'],
+    subject: d => `${d.project||'Your project'} is complete. everything inside! 🎉`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+The big moment is here. ${d.project||'[your project]'} is complete!
+
+Attached/linked below you'll find: ${d.delivery||'[what you are delivering]'}
+
+Please take a few days to review everything. I'm available for any questions or minor tweaks for the next ${d.support||'[X] days'}. after that, any additional work will be scoped as a new project.
+
+It's been a real pleasure working with you on this. I hope ${d.project||'the project'} serves you well!
+
+One more thing. if you ever need help with ${d.upsell||'[next service you offer]'}, I'd love to be your go-to person for that too.
+
+Wishing you all the best,
+${d.you||'[Your Name]'}`
+  },
+
+  ref1: {
+    fields: ['client','you','project','where'],
+    subject: d => `A small favour: could you share your experience?`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+I'm so glad we got to work together on your ${d.project||'[project]'}. it was a project I genuinely enjoyed!
+
+I have a small favour to ask: would you be open to leaving a short review on ${d.where||'Google / LinkedIn'}? Even just a sentence or two about your experience would mean the world to me and really helps new clients feel confident reaching out.
+
+Here are a couple of quick prompts if it helps:
+→ What was the project, and what did you think of the result?
+→ Would you recommend working with me, and why?
+
+No pressure at all, but if you're willing, I'd really appreciate it!
+
+Thank you so much,
+${d.you||'[Your Name]'}`
+  },
+
+  ref2: {
+    fields: ['client','you','service','incentive'],
+    subject: d => `Know anyone who could use ${d.service||'my help'}?`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+I hope things are going well since we wrapped up!
+
+I'm reaching out because I have a few spots open right now for new clients, and I'd love to work with more people like you.
+
+If you know anyone who could benefit from ${d.service||'[what you do]'} (a friend, colleague, or business owner), I'd be so grateful for the introduction.${d.incentive ? '\n\nAs a thank-you, I offer ' + (d.incentive) + ' for every referral that turns into a project.' : ''}
+
+Feel free to have them reach out to me directly, or just forward this email.
+
+Thank you so much, referrals from happy clients are the best compliment I can receive!
+
+Warmly,
+${d.you||'[Your Name]'}`
+  },
+
+  end1: {
+    fields: ['client','you','project'],
+    subject: d => `Re: ${d.project||'Your project'} inquiry`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+Thank you so much for reaching out and thinking of me for your ${d.project||'[project]'}!
+
+Unfortunately, I'm not able to take on new work at this time due to my current commitments and capacity. I'm sorry I can't be of more help right now.
+
+I'd encourage you to check out [mention any other freelancers you can refer them to] who I think would be a great fit.
+
+Wishing you all the best with the project!
+
+Kind regards,
+${d.you||'[Your Name]'}`
+  },
+
+  end2: {
+    fields: ['client','you','project','date','done','refund'],
+    subject: d => `Important update regarding your ${d.project||'project'}`,
+    body: d => `Hi ${d.client||'[Client Name]'},
+
+I'm reaching out with an update I want to handle as professionally as possible.
+
+After careful consideration, I've concluded that I'm not the right fit to continue with ${d.project||'[your project]'} beyond ${d.date||'[end date]'}. This was not an easy decision, but I believe it's in both our best interests.
+
+Here's where things stand:
+→ Completed work: ${d.done||'[what has been completed]'}
+→ Financial settlement: ${d.refund||'[refund or final payment details]'}
+
+I will deliver all completed files by ${d.date||'[date]'} and am happy to answer any handover questions before then.
+
+I genuinely wish you the best in finding someone who's a perfect match for what you need.
+
+Regards,
+${d.you||'[Your Name]'}`
+  }
+
+};
+
+// ════════════════════════════════════════
+// CORE FUNCTIONS
+// ════════════════════════════════════════
+
+function getFieldVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function getData(templateId) {
+  const t = TEMPLATES[templateId];
+  if (!t) return {};
+  const d = {};
+  t.fields.forEach(f => { d[f] = getFieldVal(`${templateId}_${f}`); });
+  return d;
+}
+
+function renderTemplate(templateId) {
+  const t = TEMPLATES[templateId];
+  if (!t) return;
+  const d = getData(templateId);
+
+  const subjectEl = document.getElementById(`${templateId}_subject_preview`);
+  const bodyEl    = document.getElementById(`${templateId}_body_preview`);
+
+  if (subjectEl) {
+    subjectEl.innerHTML = `<span>Subject:</span> ${escHtml(t.subject(d))}`;
+  }
+  if (bodyEl) {
+    bodyEl.textContent = t.body(d);
+  }
+}
+
+function escHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function toggleCard(id) {
+  const card = document.getElementById(id);
+  const wasOpen = card.classList.contains('open');
+
+  // Close all cards in the same panel
+  const panel = card.closest('.tab-panel');
+  panel.querySelectorAll('.template-card.open').forEach(c => c.classList.remove('open'));
+
+  if (!wasOpen) {
+    card.classList.add('open');
+    renderTemplate(id); // render on first open
+  }
+}
+
+function copyEmail(templateId) {
+  const t = TEMPLATES[templateId];
+  if (!t) return;
+  const d = getData(templateId);
+  const fullText = `Subject: ${t.subject(d)}\n\n${t.body(d)}`;
+
+  navigator.clipboard.writeText(fullText).then(() => {
+    const btn = document.getElementById(`${templateId}_copybtn`);
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerHTML = orig;
+      btn.classList.remove('copied');
+    }, 2000);
+  }).catch(() => {
+    // Fallback for older browsers
+    const ta = document.createElement('textarea');
+    ta.value = fullText;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    const btn = document.getElementById(`${templateId}_copybtn`);
+    const orig = btn.innerHTML;
+    btn.innerHTML = '✅ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+function switchTab(tabId, btn) {
+  // Update panels
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById(`tab-${tabId}`).classList.add('active');
+
+  // Update buttons
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// Render placeholders on load for any pre-opened templates
+document.querySelectorAll('.template-card.open').forEach(card => {
+  renderTemplate(card.id);
+});
+</script>
+</body>
+</html>
